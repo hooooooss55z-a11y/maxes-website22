@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Quote | MAXES EG</title>
+<meta name="description" content="Request a quote from MAXES EG, cleaning products manufacturer and exporter in Egypt. Tell us what you need and we will reply with pricing and shipping terms.">
+<style>
+  :root { --navy:#0b1f3a; --teal:#14b8a6; --bg:#f4f7fa; --text:#16202c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--navy); color:#fff; padding:28px 16px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:1.6rem; }
+  header p { margin:0; opacity:.85; }
+  main { max-width:640px; margin:24px auto; padding:0 16px 40px; }
+  form { background:#fff; padding:24px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  label { display:block; font-weight:600; margin:16px 0 6px; }
+  input, select, textarea { width:100%; padding:11px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; background:#fff; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--teal); border-color:var(--teal); }
+  textarea { min-height:110px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+  button { flex:1; min-width:180px; padding:13px 16px; border:0; border-radius:8px; font:inherit; font-weight:700; cursor:pointer; }
+  .wa { background:var(--teal); color:#04302b; }
+  .mail { background:var(--navy); color:#fff; }
+  button:hover { filter:brightness(1.08); }
+  .note { font-size:.85rem; color:#64748b; margin-top:14px; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Request a Quote</h1>
+  <p>MAXES EG | Cleaning Products Manufacturer &amp; Exporter – Egypt</p>
+</header>
+<main>
+  <form id="f" onsubmit="return false">
+    <div class="row">
+      <div><label for="name">Your name *</label><input id="name" required></div>
+      <div><label for="company">Company</label><input id="company"></div>
+    </div>
+    <div class="row">
+      <div><label for="country">Country *</label><input id="country" required></div>
+      <div><label for="email">Email</label><input id="email" type="email"></div>
+    </div>
+    <label for="product">Product interest</label>
+    <select id="product">
+      <option>Dishwashing liquid</option>
+      <option>Laundry detergent</option>
+      <option>Floor &amp; surface cleaners</option>
+      <option>Disinfectants</option>
+      <option>Private label / OEM</option>
+      <option>Other / multiple products</option>
+    </select>
+    <label for="qty">Estimated quantity (e.g. 1 x 20ft container)</label>
+    <input id="qty">
+    <label for="msg">Message</label>
+    <textarea id="msg" placeholder="Sizes, packaging, destination port, target price, etc."></textarea>
+    <div class="actions">
+      <button class="wa" type="button" onclick="sendWA()">Send via WhatsApp</button>
+      <button class="mail" type="button" onclick="sendMail()">Send via Email</button>
+    </div>
+    <p class="note">We usually reply within one business day.</p>
+  </form>
+</main>
+<script>
+  // === EDIT THESE TWO LINES ===
+  var WHATSAPP = "201XXXXXXXXX";        // country code + number, no + or spaces
+  var EMAIL    = "info@yourdomain.com"; // your business email
+  // ============================
+
+  function build() {
+    var g = function (id) { return document.getElementById(id).value.trim(); };
+    if (!g("name") || !g("country")) { alert("Please fill in your name and country."); return null; }
+    return "Quote request - MAXES EG\n" +
+      "Name: " + g("name") + "\n" +
+      "Company: " + (g("company") || "-") + "\n" +
+      "Country: " + g("country") + "\n" +
+      "Email: " + (g("email") || "-") + "\n" +
+      "Product: " + g("product") + "\n" +
+      "Quantity: " + (g("qty") || "-") + "\n" +
+      "Message: " + (g("msg") || "-");
+  }
+  function sendWA() {
+    var t = build(); if (!t) return;
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t), "_blank");
+  }
+  function sendMail() {
+    var t = build(); if (!t) return;
+    location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Quote request - MAXES EG") + "&body=" + encodeURIComponent(t);
+  }
+</script>
+</body>
+</html>

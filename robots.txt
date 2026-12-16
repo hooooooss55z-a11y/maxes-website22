@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hooooooss55z-a11y.github.io/maxes-website22/sitemap.xml
