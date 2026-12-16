@@ -57,16 +57,20 @@
     <label for="msg">Message</label>
     <textarea id="msg" placeholder="Sizes, packaging, destination port, target price, etc."></textarea>
     <div class="actions">
-      <button class="wa" type="button" onclick="sendWA()">Send via WhatsApp</button>
-      <button class="mail" type="button" onclick="sendMail()">Send via Email</button>
+      <button class="wa" type="button" onclick="sendWA(WHATSAPP1)">WhatsApp 1</button>
+      <button class="wa" type="button" onclick="sendWA(WHATSAPP2)">WhatsApp 2</button>
+      <button class="mail" type="button" onclick="sendMail(EMAIL1)">Email 1</button>
+      <button class="mail" type="button" onclick="sendMail(EMAIL2)">Email 2</button>
     </div>
     <p class="note">We usually reply within one business day.</p>
   </form>
 </main>
 <script>
   // === EDIT THESE TWO LINES ===
-  var WHATSAPP = "201XXXXXXXXX";        // country code + number, no + or spaces
-  var EMAIL    = "info@yourdomain.com"; // your business email
+  var WHATSAPP1 = "201XXXXXXXXX";       // first number: country code + number, no + or spaces
+  var WHATSAPP2 = "201YYYYYYYYY";       // second number
+  var EMAIL1   = "info@yourdomain.com"; // first business email
+  var EMAIL2   = "sales@yourdomain.com"; // second business email
   // ============================
 
   function build() {
@@ -81,13 +85,13 @@
       "Quantity: " + (g("qty") || "-") + "\n" +
       "Message: " + (g("msg") || "-");
   }
-  function sendWA() {
+  function sendWA(num) {
     var t = build(); if (!t) return;
-    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t), "_blank");
+    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(t), "_blank");
   }
-  function sendMail() {
+  function sendMail(addr) {
     var t = build(); if (!t) return;
-    location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Quote request - MAXES EG") + "&body=" + encodeURIComponent(t);
+    location.href = "mailto:" + addr + "?subject=" + encodeURIComponent("Quote request - MAXES EG") + "&body=" + encodeURIComponent(t);
   }
 </script>
 </body>
